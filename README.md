@@ -66,7 +66,7 @@ mon-cours/
 
 ```latex
 \documentclass[10pt]{article}
-\usepackage{coursrsd}
+\usepackage{theme}
 
 \begin{document}
 \chapitre{Mon premier chapitre}
