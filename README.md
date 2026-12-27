@@ -1,4 +1,4 @@
-# Guide d'utilisation — `coursrsd.sty` (Thème shadcn/ui)
+# Guide d'utilisation — `theme.sty` (Thème shadcn/ui)
 
 ---
 
@@ -50,7 +50,7 @@ which xelatex
 
 ```
 mon-cours/
-├── coursrsd.sty              ← fichier de style
+├── theme.sty              ← fichier de style
 ├── main.tex                  ← votre document
 ├── fonts/
 │   ├── JetBrainsMono-Regular.ttf
@@ -60,7 +60,7 @@ mon-cours/
 └── build/                    ← fichiers auxiliaires (générés)
 ```
 
-> ⚠️ **Attention** — Le `Path=fonts/` dans `coursrsd.sty` est *relatif au dossier du document compilé*. Si vous déplacez le `.tex`, déplacez aussi `fonts/`.
+> ⚠️ **Attention** — Le `Path=fonts/` dans `theme.sty` est *relatif au dossier du document compilé*. Si vous déplacez le `.tex`, déplacez aussi `fonts/`.
 
 ### 1.4 Squelette minimal
 
@@ -579,7 +579,7 @@ Le binaire se trouve dans \chemin{/usr/local/bin/python3}.
 
 ### 8.1 Changer la palette (thème sombre)
 
-Toutes les couleurs sont des **tokens** shadcn. Pour passer en thème **dark**, remplacez la section 4 de `coursrsd.sty` par les valeurs shadcn dark :
+Toutes les couleurs sont des **tokens** shadcn. Pour passer en thème **dark**, remplacez la section 4 de `theme.sty` par les valeurs shadcn dark :
 
 ```latex
 \definecolor{background}{HTML}{09090B}
@@ -617,7 +617,7 @@ shadow={0pt}{-1pt}{2pt}{black!10}
 
 ### 8.4 Changer le titre de l'en-tête
 
-L'en-tête de droite affiche « Programming / RSD ». Pour le changer, modifiez la section 7 de `coursrsd.sty` :
+L'en-tête de droite affiche « Programming / RSD ». Pour le changer, modifiez la section 7 de `theme.sty` :
 
 ```latex
 \fancyhead[R]{\footnotesize\color{foreground}\textsc{Votre titre}}
@@ -763,7 +763,7 @@ Non bloquant. L'indentation avec `\quad` est large à dessein pour rester lisibl
 
 ## Récapitulatif
 
-Le template `coursrsd.sty` fournit :
+Le template `theme.sty` fournit :
 
 - ✅ un thème **shadcn/ui** cohérent (neutre + accents sémantiques)
 - ✅ **11 cartes** pédagogiques prêtes à l'emploi
@@ -775,6 +775,6 @@ Le template `coursrsd.sty` fournit :
 - ✅ un **en-tête / pied de page** professionnel
 - ✅ une **page de couverture** avec métadonnées
 
-Tous les noms de couleurs sont **sémantiques** : changer la palette shadcn dans la section 4 de `coursrsd.sty` suffit à re-thémer le document entier.
+Tous les noms de couleurs sont **sémantiques** : changer la palette shadcn dans la section 4 de `theme.sty` suffit à re-thémer le document entier.
 
 ---
