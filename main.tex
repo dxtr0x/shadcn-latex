@@ -1,0 +1,51 @@
+\documentclass[10pt]{article}
+\usepackage{theme}
+
+\coursauteur{Your Name}
+\coursversion{1.0}
+\coursmatiere{Computer Science}
+
+\begin{document}
+
+\pagecouverture
+    {My Course}
+    {Introduction to Programming}
+
+\chapitre{Introduction}
+
+\partie{Module 1 — Basics}
+
+\section{What is a program?}
+
+\begin{objectifs}
+By the end of this chapter, you will be able to:
+\begin{itemize}
+    \item define what a program is;
+    \item write a simple function.
+\end{itemize}
+\end{objectifs}
+
+\begin{definition}
+A \emph{program} is a sequence of instructions executable
+by a machine.
+\end{definition}
+
+\section{First example}
+
+\begin{pythoncode}
+def greet(name: str) -> str:
+    return f"Hello, {name}!"
+
+print(greet("Alice"))
+\end{pythoncode}
+
+\begin{terminal}
+$ python3 greet.py
+Hello, Alice!
+\end{terminal}
+
+\begin{note}
+Use \inlinecode{print()} to display a result.
+\end{note}
+
+\end{document}

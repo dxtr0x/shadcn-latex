@@ -1,0 +1,945 @@
+% ============================================================
+% theme.sty
+% Professional Programmer / Computer Science Course Template
+% Theme: shadcn/ui (Neutral / Zinc) — Light Mode
+% Shapes: exact shadcn/ui radius tokens
+%   rounded-sm  = 4.5pt (6px)
+%   rounded-md  = 6pt   (8px)  -> Button, Input, Badge
+%   rounded-lg  = 7.5pt (10px) -> Alert, code blocks
+%   rounded-xl  = 10.5pt (14px)-> Card (main container)
+%   border      = 0.75pt (1px)
+% Engine: XeLaTeX or LuaLaTeX
+% ============================================================
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{coursrsd}[2026/12/27 Programmer Course Style - Shadcn Theme]
+
+% ------------------------------------------------------------
+% 1. PAGE CONFIGURATION
+% ------------------------------------------------------------
+
+\RequirePackage[a4paper,margin=15mm,bottom=20mm,headheight=15pt]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage[french]{babel}
+\RequirePackage{microtype}
+\RequirePackage{setspace}
+
+% ------------------------------------------------------------
+% 2. CORE PACKAGES
+% ------------------------------------------------------------
+
+\RequirePackage{amsmath,amssymb,mathtools}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{enumitem}
+\RequirePackage{titlesec}
+\RequirePackage{listings}
+\RequirePackage{array}
+\RequirePackage{tabularx}
+\RequirePackage{booktabs}
+\RequirePackage{colortbl}
+\RequirePackage{multicol}
+\RequirePackage{fancyhdr}
+\PassOptionsToPackage{hidelinks}{hyperref}
+\RequirePackage{hyperref}
+\RequirePackage{bookmark}
+\RequirePackage{float}
+\RequirePackage{caption}
+\RequirePackage{etoolbox}
+\RequirePackage{ifthen}
+\RequirePackage[most]{tcolorbox}
+
+\tcbuselibrary{skins,breakable,listings,theorems}
+
+\usetikzlibrary{
+    positioning,
+    arrows.meta,
+    shapes.geometric,
+    shapes.misc,
+    fit,
+    calc,
+    backgrounds,
+    shadows,
+    matrix,
+    chains,
+    babel
+}
+
+% ------------------------------------------------------------
+% 3. FONTS (JETBRAINS MONO ONLY)
+% ------------------------------------------------------------
+
+\setmainfont{JetBrainsMono}[
+    Path=fonts/,
+    Extension=.ttf,
+    UprightFont=*-Regular,
+    BoldFont=*-Bold,
+    ItalicFont=*-Italic,
+    BoldItalicFont=*-BoldItalic,
+    Scale=0.90,
+    Ligatures=TeX
+]
+
+\setmonofont{JetBrainsMono}[
+    Path=fonts/,
+    Extension=.ttf,
+    UprightFont=*-Regular,
+    BoldFont=*-Bold,
+    ItalicFont=*-Italic,
+    BoldItalicFont=*-BoldItalic,
+    Scale=0.85,
+    Ligatures=TeX
+]
+
+% ------------------------------------------------------------
+% 4. COLOR PALETTE (SHADCN/UI — NEUTRAL / ZINC THEME)
+% ------------------------------------------------------------
+
+% Surfaces
+\definecolor{background}{HTML}{FFFFFF}       % --background
+\definecolor{foreground}{HTML}{09090B}       % --foreground
+\definecolor{card}{HTML}{FFFFFF}             % --card
+\definecolor{cardforeground}{HTML}{09090B}   % --card-foreground
+\definecolor{popover}{HTML}{FFFFFF}          % --popover
+\definecolor{popoverforeground}{HTML}{09090B}% --popover-foreground
+
+% Primary (shadcn's near-black action color)
+\definecolor{primary}{HTML}{18181B}          % --primary
+\definecolor{primaryforeground}{HTML}{FAFAFA}% --primary-foreground
+
+% Secondary / muted (subtle surfaces, disabled, code blocks)
+\definecolor{secondary}{HTML}{F4F4F5}        % --secondary
+\definecolor{secondaryforeground}{HTML}{18181B} % --secondary-foreground
+\definecolor{muted}{HTML}{F4F4F5}            % --muted
+\definecolor{mutedforeground}{HTML}{71717A}  % --muted-foreground
+
+% Accent (hover states, subtle highlights)
+\definecolor{accent}{HTML}{F4F4F5}           % --accent
+\definecolor{accentforeground}{HTML}{18181B} % --accent-foreground
+
+% Destructive (error states, warnings, deletion)
+\definecolor{destructive}{HTML}{EF4444}      % --destructive
+\definecolor{destructiveforeground}{HTML}{FAFAFA} % --destructive-foreground
+
+% Borders, inputs, focus ring
+\definecolor{border}{HTML}{E4E4E7}           % --border
+\definecolor{input}{HTML}{E4E4E7}            % --input
+\definecolor{ring}{HTML}{18181B}             % --ring
+
+% Chart colors
+\definecolor{chart1}{HTML}{18181B}
+\definecolor{chart2}{HTML}{3F3F46}
+\definecolor{chart3}{HTML}{71717A}
+\definecolor{chart4}{HTML}{A1A1AA}
+\definecolor{chart5}{HTML}{D4D4D8}
+
+% Semantic tinted surfaces
+\definecolor{successbg}{HTML}{F0FDF4}
+\definecolor{successedge}{HTML}{BBF7D0}
+\definecolor{successfg}{HTML}{15803D}
+
+\definecolor{warningbg}{HTML}{FFFBEB}
+\definecolor{warningedge}{HTML}{FDE68A}
+\definecolor{warningfg}{HTML}{B45309}
+
+\definecolor{errorbg}{HTML}{FEF2F2}
+\definecolor{erroredge}{HTML}{FECACA}
+\definecolor{errorfg}{HTML}{B91C1C}
+
+\definecolor{infobg}{HTML}{F4F4F5}
+\definecolor{infoedge}{HTML}{E4E4E7}
+\definecolor{infofg}{HTML}{18181B}
+
+% Terminal
+\definecolor{terminalbg}{HTML}{09090B}
+\definecolor{terminalfg}{HTML}{FAFAFA}
+\definecolor{terminalmuted}{HTML}{A1A1AA}
+
+% Code highlighting palette (GitHub-light inspired)
+\definecolor{codebg}{HTML}{FAFAFA}
+\definecolor{codeborder}{HTML}{E4E4E7}
+\definecolor{codekeyword}{HTML}{0969DA}
+\definecolor{codestring}{HTML}{0A3069}
+\definecolor{codecomment}{HTML}{6E7781}
+\definecolor{codenumber}{HTML}{8C959F}
+\definecolor{codefunction}{HTML}{8250DF}
+
+% ------------------------------------------------
+% Backward-compatible aliases
+% ------------------------------------------------
+\colorlet{ink}{foreground}
+\colorlet{line}{border}
+\colorlet{soft}{muted}
+\colorlet{fill}{muted}
+\colorlet{edge}{border}
+\colorlet{wire}{mutedforeground}
+\colorlet{blue}{primary}
+\colorlet{green}{successfg}
+\colorlet{red}{destructive}
+\colorlet{orange}{warningfg}
+\colorlet{purple}{accentforeground}
+\colorlet{greenbg}{successbg}
+\colorlet{greenedge}{successedge}
+\colorlet{redbg}{errorbg}
+\colorlet{rededge}{erroredge}
+\colorlet{orangebg}{warningbg}
+\colorlet{orangeedge}{warningedge}
+\colorlet{purplebg}{infobg}
+\colorlet{purpleedge}{infoedge}
+
+% ------------------------------------------------------------
+% 5. DOCUMENT DEFAULTS
+% ------------------------------------------------------------
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+
+\setlist[itemize]{
+    label=\textbullet,
+    leftmargin=16pt,
+    itemsep=4pt,
+    topsep=6pt
+}
+
+\setlist[enumerate]{
+    leftmargin=22pt,
+    itemsep=4pt,
+    topsep=6pt
+}
+
+\sloppy
+
+% ------------------------------------------------------------
+% 6. HYPERLINKS
+% ------------------------------------------------------------
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary,
+    citecolor=accentforeground,
+    pdftitle={Cours Informatique},
+    pdfauthor={Computer Science Course},
+    pdfsubject={Programmer / RSD Course},
+    pdfkeywords={informatique,programmation,cours,shadcn}
+}
+
+% ------------------------------------------------------------
+% 7. HEADER AND FOOTER
+% ------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+
+\fancyhead[L]{\footnotesize\color{mutedforeground}\nouppercase{\leftmark}}
+\fancyhead[R]{\footnotesize\color{foreground}\textsc{Programming / RSD}}
+
+\fancyfoot[L]{\footnotesize\color{mutedforeground}Technical Documentation}
+\fancyfoot[C]{\small\bfseries\color{foreground}\thepage}
+\fancyfoot[R]{\footnotesize\color{mutedforeground}\today}
+
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\headrule}{%
+    {\color{border}\hrule width\headwidth height\headrulewidth}%
+}
+
+% ------------------------------------------------------------
+% 8. SECTION STYLES
+% ------------------------------------------------------------
+
+\titleformat{\section}
+{\LARGE\bfseries\color{foreground}}
+{\thesection}{0.7em}{}
+
+\titleformat{\subsection}
+{\large\bfseries\color{foreground}}
+{\thesubsection}{0.7em}{}
+
+\titleformat{\subsubsection}
+{\normalsize\bfseries\color{mutedforeground}}
+{\thesubsubsection}{0.7em}{}
+
+\titlespacing*{\section}{0pt}{18pt}{10pt}
+\titlespacing*{\subsection}{0pt}{14pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{10pt}{4pt}
+
+% Custom heading — chapter opener
+\newcommand{\chapitre}[1]{
+    \clearpage
+    \phantomsection
+    \addcontentsline{toc}{section}{#1}
+    \markboth{#1}{}
+    {\LARGE\bfseries\color{foreground} #1\par}
+    \vspace{3pt}
+    {\color{border}\hrule}
+    \vspace{12pt}
+}
+
+% Dark "banner" — shadcn primary surface, rounded-lg (7.5pt = 10px)
+\newtcolorbox{bandeau}{
+    enhanced,
+    colback=primary,
+    colframe=primary,
+    coltext=primaryforeground,
+    arc=7.5pt,
+    boxrule=0pt,
+    left=10pt,
+    right=10pt,
+    top=6pt,
+    bottom=6pt,
+    fontupper=\large\bfseries
+}
+
+\newcommand{\partie}[1]{
+    \begin{bandeau}
+        #1
+    \end{bandeau}
+    \nopagebreak
+}
+
+\newcommand{\soustitre}[1]{
+    \subsection*{#1}
+}
+
+% ------------------------------------------------------------
+% 9. GENERAL CARD SYSTEM (SHADCN CARD — ROUNDED-XL)
+% ------------------------------------------------------------
+% Matches shadcn's Card component:
+%   rounded-xl  -> arc = 10.5pt (14px)
+%   border      -> boxrule = 0.75pt (1px)
+%   shadow      -> subtle downward cast (like Tailwind `shadow`)
+%   p-6 padding -> 10pt left/right, 8pt top/bottom
+
+\tcbset{
+    carte/.style={
+        enhanced,
+        breakable,
+        colback=card,
+        colframe=border,
+        coltext=cardforeground,
+        boxrule=0.75pt,
+        arc=10.5pt,
+        left=10pt,
+        right=10pt,
+        top=8pt,
+        bottom=8pt,
+        shadow={0pt}{-1pt}{2pt}{black!10}
+    }
+}
+
+\newtcolorbox{objectifs}{
+    carte,
+    before upper={\textbf{\color{foreground}Objectifs}\par\smallskip}
+}
+
+\newtcolorbox{essentiels}{
+    carte,
+    before upper={\textbf{\color{foreground}Points essentiels}\par\smallskip}
+}
+
+\newtcolorbox{note}{
+    carte,
+    colback=muted,
+    colframe=border,
+    before upper={\textbf{\color{foreground}Note}\par\smallskip}
+}
+
+\newtcolorbox{definition}{
+    carte,
+    colback=background,
+    colframe=foreground,
+    before upper={\textbf{\color{foreground}Définition}\par\smallskip}
+}
+
+\newtcolorbox{important}{
+    carte,
+    colback=warningbg,
+    colframe=warningedge,
+    before upper={\textbf{\color{warningfg}Important}\par\smallskip}
+}
+
+\newtcolorbox{attention}{
+    carte,
+    colback=errorbg,
+    colframe=erroredge,
+    before upper={\textbf{\color{destructive}Attention}\par\smallskip}
+}
+
+\newtcolorbox{success}{
+    carte,
+    colback=successbg,
+    colframe=successedge,
+    before upper={\textbf{\color{successfg}À retenir}\par\smallskip}
+}
+
+\newtcolorbox{astuce}{
+    carte,
+    colback=muted,
+    colframe=border,
+    before upper={\textbf{\color{accentforeground}Astuce}\par\smallskip}
+}
+
+\newtcolorbox{exemple}{
+    carte,
+    before upper={\textbf{\color{foreground}Exemple}\par\smallskip}
+}
+
+\newtcolorbox{solution}{
+    carte,
+    colback=successbg,
+    colframe=successedge,
+    before upper={\textbf{\color{successfg}Solution}\par\smallskip}
+}
+
+\newcommand{\exercice}[2]{
+    \begin{tcolorbox}[carte]
+        \textbf{Exercice.} #1
+        \par\smallskip
+        \textbf{Réponse :} #2
+    \end{tcolorbox}
+}
+
+% ------------------------------------------------------------
+% 10. CODE HIGHLIGHTING (SHADCN-COMPATIBLE)
+% ------------------------------------------------------------
+
+\lstdefinestyle{code}{
+    backgroundcolor=\color{codebg},
+    basicstyle=\ttfamily\footnotesize\color{foreground},
+    keywordstyle=\color{codekeyword}\bfseries,
+    stringstyle=\color{codestring},
+    commentstyle=\color{codecomment}\itshape,
+    numberstyle=\tiny\color{codenumber},
+    numbers=left,
+    numbersep=10pt,
+    frame=single,
+    rulecolor=\color{codeborder},
+    breaklines=true,
+    breakatwhitespace=false,
+    keepspaces=true,
+    showstringspaces=false,
+    columns=fullflexible,
+    tabsize=4,
+    captionpos=b,
+    xleftmargin=16pt,
+    framexleftmargin=14pt,
+    framesep=6pt,
+    aboveskip=10pt,
+    belowskip=10pt
+}
+
+\lstset{style=code}
+
+% Language definitions
+
+\lstdefinelanguage{Rust}{
+    keywords={
+        fn,let,mut,pub,struct,enum,impl,trait,use,mod,
+        crate,self,Self,match,if,else,loop,while,for,
+        in,return,break,continue,async,await,move,where,
+        type,const,static,ref,as,unsafe,dyn,extern
+    },
+    sensitive=true,
+    comment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]"
+}
+
+\lstdefinelanguage{Python}{
+    keywords={
+        def,class,return,if,elif,else,for,while,in,
+        import,from,as,try,except,finally,with,pass,
+        break,continue,lambda,yield,async,await,True,
+        False,None,raise,assert,global,nonlocal
+    },
+    sensitive=true,
+    comment=[l]{\#},
+    morestring=[b]',
+    morestring=[b]"
+}
+
+\lstdefinelanguage{JavaScript}{
+    keywords={
+        const,let,var,function,return,if,else,for,
+        while,break,continue,class,new,this,import,
+        export,from,async,await,try,catch,throw
+    },
+    sensitive=true,
+    comment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]',
+    morestring=[b]"
+}
+
+\lstdefinelanguage{TypeScript}{
+    keywords={
+        interface,type,enum,implements,extends,
+        public,private,protected,readonly,async,
+        await,const,let,var,function,return,
+        import,export,from,class,new,this
+    },
+    sensitive=true,
+    comment=[l]{//},
+    morecomment=[s]{/*}{*/},
+    morestring=[b]',
+    morestring=[b]"
+}
+
+\lstdefinelanguage{Cplus}[ANSI]{C}{
+    morekeywords={uint8_t,uint16_t,uint32_t,size_t,bool}
+}
+
+\lstdefinelanguage{CPP}[ISO]{C++}{
+    morekeywords={std,vector,string,auto,nullptr,namespace}
+}
+
+\lstdefinelanguage{SQL}{
+    morekeywords={
+        SELECT,FROM,WHERE,INSERT,INTO,VALUES,
+        UPDATE,DELETE,CREATE,DROP,TABLE,DATABASE,
+        JOIN,LEFT,RIGHT,INNER,OUTER,ON,AS,
+        GROUP,BY,ORDER,ASC,DESC,LIMIT,PRIMARY,
+        KEY,FOREIGN,REFERENCES,NOT,NULL,AND,OR
+    },
+    sensitive=false,
+    morecomment=[l]{--},
+    morestring=[b]'
+}
+
+% Convenient code environments
+
+\lstnewenvironment{code}[1][]{
+    \lstset{style=code,#1}
+}{}
+
+\lstnewenvironment{rustcode}[1][]{
+    \lstset{style=code,language=Rust,#1}
+}{}
+
+\lstnewenvironment{pythoncode}[1][]{
+    \lstset{style=code,language=Python,#1}
+}{}
+
+\lstnewenvironment{javascriptcode}[1][]{
+    \lstset{style=code,language=JavaScript,#1}
+}{}
+
+\lstnewenvironment{typescriptcode}[1][]{
+    \lstset{style=code,language=TypeScript,#1}
+}{}
+
+\lstnewenvironment{ccode}[1][]{
+    \lstset{style=code,language=Cplus,#1}
+}{}
+
+\lstnewenvironment{cppcode}[1][]{
+    \lstset{style=code,language=CPP,#1}
+}{}
+
+\lstnewenvironment{sqlcode}[1][]{
+    \lstset{style=code,language=SQL,#1}
+}{}
+
+% ------------------------------------------------------------
+% 11. TERMINAL AND COMMAND BLOCKS (ROUNDED-LG = 7.5pt)
+% ------------------------------------------------------------
+
+\newtcblisting{terminal}{
+    enhanced,
+    breakable,
+    listing only,
+    colback=terminalbg,
+    colframe=terminalbg,
+    colupper=terminalfg,
+    arc=7.5pt,
+    boxrule=0pt,
+    left=12pt,
+    right=12pt,
+    top=10pt,
+    bottom=10pt,
+    listing options={
+        backgroundcolor={},frame=none,numbers=none,xleftmargin=0pt,
+        framexleftmargin=0pt,aboveskip=0pt,belowskip=0pt,
+        basicstyle=\ttfamily\footnotesize\color{terminalfg},
+        columns=fullflexible,
+        keepspaces=true,
+        breaklines=true
+    }
+}
+
+\newtcblisting{commandes}{
+    enhanced,
+    breakable,
+    listing only,
+    colback=terminalbg,
+    colframe=terminalbg,
+    arc=7.5pt,
+    left=10pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt,
+    listing options={
+        backgroundcolor={},frame=none,numbers=none,xleftmargin=0pt,
+        framexleftmargin=0pt,aboveskip=0pt,belowskip=0pt,
+        basicstyle=\ttfamily\footnotesize\color{terminalfg},
+        columns=fullflexible,
+        keepspaces=true,
+        breaklines=true
+    }
+}
+
+\newtcblisting{resultat}{
+    enhanced,
+    breakable,
+    listing only,
+    colback=muted,
+    colframe=border,
+    arc=7.5pt,
+    left=10pt,
+    right=10pt,
+    top=8pt,
+    bottom=8pt,
+    listing options={
+        backgroundcolor={},frame=none,numbers=none,xleftmargin=0pt,
+        framexleftmargin=0pt,aboveskip=0pt,belowskip=0pt,
+        basicstyle=\ttfamily\footnotesize\color{foreground},
+        columns=fullflexible,
+        keepspaces=true,
+        breaklines=true
+    }
+}
+
+% ------------------------------------------------------------
+% 12. FILE TREE (ROUNDED-LG = 7.5pt)
+% ------------------------------------------------------------
+
+\newtcblisting{filetree}{
+    enhanced,
+    breakable,
+    listing only,
+    colback=muted,
+    colframe=border,
+    arc=7.5pt,
+    left=12pt,
+    right=12pt,
+    top=10pt,
+    bottom=10pt,
+    listing options={
+        backgroundcolor={},frame=none,numbers=none,xleftmargin=0pt,
+        framexleftmargin=0pt,aboveskip=0pt,belowskip=0pt,
+        basicstyle=\ttfamily\small\color{foreground},
+        columns=fullflexible,
+        keepspaces=true,
+        breaklines=true
+    }
+}
+
+% ------------------------------------------------------------
+% 13. FUNCTION / API DOCUMENTATION
+% ------------------------------------------------------------
+
+\newtcolorbox{api}[1]{
+    carte,
+    colback=card,
+    colframe=border,
+    title={#1},
+    fonttitle=\bfseries\color{foreground},
+    coltitle=foreground,
+    colbacktitle=muted
+}
+
+\newcommand{\parametre}[3]{
+    \texttt{#1} & \texttt{#2} & #3\\
+}
+
+\newcommand{\fonction}[2]{
+    \par\medskip
+    \textbf{\color{foreground}\texttt{#1}}
+    \hfill
+    \texttt{\color{mutedforeground}#2}
+    \par\smallskip
+}
+
+% ------------------------------------------------------------
+% 14. ALGORITHMS
+% ------------------------------------------------------------
+
+\newcounter{algorithme}
+
+\newenvironment{algorithme}[1]{
+    \refstepcounter{algorithme}
+    \begin{tcolorbox}[
+        carte,
+        colback=muted,
+        colframe=border,
+        title={Algorithme \thealgorithme\ -- #1},
+        fonttitle=\bfseries\color{foreground},
+        coltitle=foreground,
+        colbacktitle=border
+    ]
+    \ttfamily\small
+}{
+    \end{tcolorbox}
+}
+
+\newcommand{\entree}{\textbf{Entrée : }}
+\newcommand{\sortie}{\textbf{Sortie : }}
+\newcommand{\debut}{\textbf{Début}}
+\newcommand{\fin}{\textbf{Fin}}
+
+% ------------------------------------------------------------
+% 15. TABLES
+% ------------------------------------------------------------
+
+\newenvironment{tableau}[2]{
+    \par\medskip\small
+    \setlength{\fboxsep}{6pt}
+    \noindent\colorbox{muted}{%
+        \makebox[\dimexpr\linewidth-12pt][l]{%
+            \bfseries\color{foreground}TABLE -- #1}}
+    \par\nointerlineskip
+    \renewcommand{\arraystretch}{1.5}
+    \arrayrulecolor{border}
+    \tabularx{\linewidth}{#2}
+}{
+    \endtabularx
+    \par\medskip
+}
+
+% ------------------------------------------------------------
+% 16. INLINE PROGRAMMING COMMANDS
+% ------------------------------------------------------------
+% \inlinecode now uses \tcbox to get shadcn's rounded inline
+% badge look (rounded-sm ≈ 3pt) with proper horizontal padding.
+
+\newtcbox{\inlinecodebox}{
+    on line,
+    boxrule=0pt,
+    arc=3pt,
+    boxsep=0pt,
+    left=3pt,
+    right=3pt,
+    top=2pt,
+    bottom=2pt,
+    colback=muted,
+    colframe=muted,
+    fontupper=\ttfamily\small\color{foreground}
+}
+
+\newcommand{\inlinecode}[1]{\inlinecodebox{#1}}
+
+\newcommand{\filename}[1]{\texttt{\color{foreground}#1}}
+
+\newcommand{\keyword}[1]{\textbf{\color{codekeyword}#1}}
+
+\newcommand{\type}[1]{\texttt{\color{foreground}#1}}
+
+\newcommand{\command}[1]{\texttt{\color{successfg}#1}}
+
+\newcommand{\chemin}[1]{\texttt{\color{warningfg}#1}}
+
+% ------------------------------------------------------------
+% 17. NETWORK DIAGRAMS (rounded corners = 6pt = rounded-md)
+% ------------------------------------------------------------
+
+\tikzset{
+    ico/.style={
+        draw=foreground,
+        line width=1.1pt,
+        line cap=round,
+        line join=round,
+        x=1pt,
+        y=1pt
+    },
+    noeud/.style={
+        draw=border,
+        fill=muted,
+        rounded corners=6pt,
+        minimum width=24mm,
+        minimum height=18mm,
+        align=center,
+        line width=0.75pt,
+        text=foreground
+    },
+    lien/.style={
+        draw=mutedforeground,
+        line width=0.7pt
+    },
+    fleche/.style={
+        -{Stealth[length=2mm]},
+        draw=foreground,
+        line width=1pt
+    },
+    pc/.pic={
+        \draw[ico,rounded corners=1pt]
+            (-10,-4) rectangle (10,9);
+        \draw[ico]
+            (0,-4)--(0,-8)
+            (-4,-8)--(4,-8);
+    },
+    routeur/.pic={
+        \draw[ico,rounded corners=1pt]
+            (-10,-8) rectangle (10,0);
+        \draw[ico]
+            (-6,-4)--(-5.8,-4)
+            (-2,-4)--(-1.8,-4)
+            (3,0)--(3,4);
+        \draw[ico]
+            (0,6.5) arc(135:45:4.2);
+        \draw[ico]
+            (-3,9) arc(135:45:8.4);
+    },
+    commutateur/.pic={
+        \foreach \x/\y in {-10/-9,4/-9,-3/3}{
+            \draw[ico]
+                (\x,\y) rectangle++(6,6);
+        }
+        \draw[ico]
+            (-7,-3)--(-7,0)--(7,0)--(7,-3)
+            (0,0)--(0,3);
+    },
+    nuage/.pic={
+        \draw[ico]
+            (-7,-6)--(5,-6)
+            arc(-90:90:5)
+            -- (3,4)
+            arc(20:200:6.5)
+            arc(100:270:4.2);
+    }
+}
+
+\newcommand{\appareil}[4][]{
+    \node[noeud,#1] (#2) {\\[16pt]#4};
+    \pic at ([yshift=4pt]#2.center) {#3};
+}
+
+\newenvironment{schema}{
+    \begin{tcolorbox}[
+        carte,
+        halign=center,
+        top=16pt,
+        bottom=16pt
+    ]
+    \begin{tikzpicture}
+}{
+    \end{tikzpicture}
+    \end{tcolorbox}
+}
+
+% ------------------------------------------------------------
+% 18. SOFTWARE ARCHITECTURE DIAGRAMS
+% ------------------------------------------------------------
+
+\tikzset{
+    module/.style={
+        draw=border,
+        fill=muted,
+        rounded corners=6pt,
+        minimum width=30mm,
+        minimum height=12mm,
+        align=center,
+        font=\small,
+        text=foreground,
+        line width=0.75pt
+    },
+    database/.style={
+        cylinder,
+        shape border rotate=90,
+        aspect=0.25,
+        draw=border,
+        fill=secondary,
+        minimum width=20mm,
+        minimum height=15mm,
+        align=center,
+        text=foreground,
+        line width=0.75pt
+    },
+    service/.style={
+        draw=foreground,
+        fill=primary,
+        text=primaryforeground,
+        rounded corners=6pt,
+        minimum width=28mm,
+        minimum height=12mm,
+        align=center,
+        line width=0.75pt
+    }
+}
+
+\newenvironment{architecture}{
+    \begin{tcolorbox}[carte,halign=center]
+    \begin{tikzpicture}[
+        node distance=15mm,
+        >=Stealth
+    ]
+}{
+    \end{tikzpicture}
+    \end{tcolorbox}
+}
+
+% ------------------------------------------------------------
+% 19. VERSION AND METADATA
+% ------------------------------------------------------------
+
+\newcommand{\coursauteur}[1]{
+    \def\@coursauteur{#1}
+}
+
+\newcommand{\coursversion}[1]{
+    \def\@coursversion{#1}
+}
+
+\newcommand{\coursmatiere}[1]{
+    \def\@coursmatiere{#1}
+}
+
+\def\@coursauteur{Computer Science}
+\def\@coursversion{1.0}
+\def\@coursmatiere{Informatique}
+
+\newcommand{\pagecouverture}[2]{
+    \begin{titlepage}
+        \centering
+        \vspace*{35mm}
+
+        {\color{border}\rule{0.8\linewidth}{0.6pt}}
+
+        \vspace{14mm}
+
+        {\Huge\bfseries\color{foreground}#1\par}
+
+        \vspace{8mm}
+
+        {\Large\color{mutedforeground}#2\par}
+
+        \vspace{14mm}
+
+        {\color{border}\rule{0.8\linewidth}{0.6pt}}
+
+        \vfill
+
+        \begin{tcolorbox}[
+            carte,
+            width=0.7\linewidth,
+            halign=center
+        ]
+            \textbf{\color{foreground}\@coursmatiere}
+
+            \vspace{2pt}
+
+            {\color{mutedforeground}Auteur : \@coursauteur}
+
+            {\color{mutedforeground}Version : \@coursversion}
+
+            {\color{mutedforeground}Date : \today}
+        \end{tcolorbox}
+
+        \vspace{15mm}
+    \end{titlepage}
+}
+
+% ============================================================
+% END OF coursrsd.sty
+% ============================================================
